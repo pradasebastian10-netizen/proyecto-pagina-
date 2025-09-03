@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compostaje Creativo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .language-icon, .team-icon {
+            position: absolute;
+            top: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+        }
+        .language-icon {
+            right: 60px;
+        }
+        .team-icon {
+            right: 20px;
+        }
+        section {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .definition {
+            border: 1px solid #4CAF50;
+            border-radius: 5px;
+            padding: 15px;
+            width: 30%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            background-color: #f9f9f9;
+            margin: 0 10px;
+        }
+        h2 {
+            color: #4CAF50;
+        }
+        .introduction-text {
+            margin-left: 20px;
+        }
+        .image-upload {
+            display: none; /* Oculta la sección de equipo inicialmente */
+            justify-content: space-around;
+            margin: 20px;
+        }
+        .image-container {
+            text-align: center;
+            width: 30%;
+            background: white;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+    </style>
+    <script>
+        let isSpanish = true;
+
+        function changeLanguage() {
+            if (isSpanish) {
+                document.getElementById("title").innerText = "Creative Composting";
+                document.getElementById("subtitle").innerText = "Transform your organic waste into high-quality fertilizer. Here you will find everything you need to know to start composting like an expert.";
+                document.getElementById("introduction").innerText = "The science area is teaching us how to care for plants through composting, which helps us become more aware of the environment.";
+                document.getElementById("introduccion").innerText = "Introduction";
+                document.getElementById("compostaje").innerText = "Composting";
+                document.getElementById("compostaje-text").innerText = "A controlled biological process where decomposer organisms, such as bacteria and fungi, transform biodegradable organic waste into compost, a natural and stabilized fertilizer that enriches the soil.";
+                document.getElementById("suelo").innerText = "Soil";
+                document.getElementById("suelo-text").innerText = "The upper layer of the Earth composed of minerals, organic matter, water, air, and a great diversity of living organisms.";
+                document.getElementById("suelo-fertil").innerText = "Fertile Soil";
+                document.getElementById("suelo-fertil-text").innerText = "Soil that has the optimal amount of nutrients (such as nitrogen, phosphorus, and potassium), water, and air for the healthy growth of plants and crop production.";
+                document.getElementById("equipo-title").innerText = "Equipo";
+                document.getElementById("equipo-description").innerText = "Aquí puedes subir las imágenes de los miembros del equipo.";
+            } else {
+                document.getElementById("title").innerText = "Compostaje Creativo";
+                document.getElementById("subtitle").innerText = "Transforma tus residuos orgánicos en abono de alta calidad. Aquí encontrarás todo lo que necesitas saber para empezar a compostar como un experto.";
+                document.getElementById("introduction").innerText = "El área de ciencias nos está enseñando el cuidado de las plantas con el compostaje, lo cual nos sirve para ser más conscientes sobre el medio ambiente.";
+                document.getElementById("introduccion").innerText = "Introducción";
+                document.getElementById("compostaje").innerText = "Compostaje";
+                document.getElementById("compostaje-text").innerText = "Proceso biológico controlado donde organismos descomponedores, como bacterias y hongos, transforman residuos orgánicos biodegradables en compost, un abono natural y estabilizado que enriquece el suelo.";
+                document.getElementById("suelo").innerText = "Suelo";
+                document.getElementById("suelo-text").innerText = "Capa superficial del planeta Tierra compuesta por minerales, materia orgánica, agua, aire y una gran diversidad de organismos vivos.";
+                document.getElementById("suelo-fertil").innerText = "Suelo fértil";
+                document.getElementById("suelo-fertil-text").innerText = "Es aquel que posee la cantidad óptima de nutrientes (como nitrógeno, fósforo y potasio), agua y aire para el crecimiento saludable de las plantas y la producción de cultivos.";
+                document.getElementById("equipo-title").innerText = "Team";
+                document.getElementById("equipo-description").innerText = "Here you can upload images of the team members.";
+            }
+            isSpanish = !isSpanish;
+        }
+
+        function showTeamSection() {
+            document.getElementById("main-content").style.display = "none"; // Oculta el contenido principal
+            document.getElementById("team-section").style.display = "flex"; // Muestra la sección del equipo
+        }
+
+        function showMainContent() {
+            document.getElementById("team-section").style.display = "none"; // Oculta la sección del equipo
+            document.getElementById("main-content").style.display = "block"; // Muestra el contenido principal
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1 id="title">Compostaje Creativo</h1>
+        <p id="subtitle">Transforma tus residuos orgánicos en abono de alta calidad. Aquí encontrarás todo lo que necesitas saber para empezar a compostar como un experto.</p>
+        <span class="language-icon" onclick="changeLanguage()">🌐</span>
+        <span class="team-icon" onclick="showTeamSection()">👥</span>
+    </header>
+
+    <div id="main-content">
+        <section>
+            <h2 id="introduccion">Introducción</h2>
+            <p class="introduction-text" id="introduction">El área de ciencias nos está enseñando el cuidado de las plantas con el compostaje, lo cual nos sirve para ser más conscientes sobre el medio ambiente.</p>
+        </section>
+        <section>
+            <div class="definition">
+                <h3 id="compostaje">Compostaje</h3>
+                <p id="compostaje-text">Proceso biológico controlado donde organismos descomponedores, como bacterias y hongos, transforman residuos orgánicos biodegradables en compost, un abono natural y estabilizado que enriquece el suelo.</p>
+            </div>
+            <div class="definition">
+                <h3 id="suelo">Suelo</h3>
+                <p id="suelo-text">Capa superficial del planeta Tierra compuesta por minerales, materia orgánica, agua, aire y una gran diversidad de organismos vivos.</p>
+            </div>
+            <div class="definition">
+                <h3 id="suelo-fertil">Suelo fértil</h3>
+                <p id="suelo-fertil-text">Es aquel que posee la cantidad óptima de nutrientes (como nitrógeno, fósforo y potasio), agua y aire para el crecimiento saludable de las plantas y la producción de cultivos.</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="team-section" class="image-upload">
+        <header>
+            <h1 id="equipo-title">Equipo</h1>
+            <p id="equipo-description"></p>
+        </header>
+        <section>
+            <div class="image-container">
+                <h3><img src="/imagen/3.jpg" alt=""></h3>
+                
+                <p>Paula Valentina Garcia Alfaro</p>
+            </div>
+            <div class="image-container">
+                <h3><img src="/imagen/1.jpg" alt=""></h3>
+            
+                <p>Luisa Juliana Peña Valasquez</p>
+            </div>
+            <div class="image-container">
+                <h3><img src="/imagen/2.jpg" alt=""></h3>
+                
+                <p>Lisse Yulieth Ordoñes Achipiz</p>
+            </div>
+        </section>
+        <button onclick="showMainContent()">Volver al Inicio</button> <!-- Botón para volver al contenido principal -->
+    </div>
+</body>
+</html>
